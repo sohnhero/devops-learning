@@ -1,0 +1,29 @@
+name: JavaScript CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v7
+
+      - name: Configurer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Executer les tests
+        run: node --test calculator.test.cjs
+
+      - name: Confirmer le succes
+        run: echo "Tous les tests sont passes !"
