@@ -1,1 +1,18 @@
 
+name: Mon premier workflow DevOps
+
+on: [push]
+
+jobs:
+  initiation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Dire bonjour
+        run: echo "Bienvenue Ndiaga dans le DevOps !"
+
+      - name: Afficher la date
+        run: date
+
+      - name: Identifier la machine
+        run: uname -a
